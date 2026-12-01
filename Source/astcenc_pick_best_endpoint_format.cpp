@@ -180,9 +180,9 @@ static void compute_error_squared_rgb_single_partition(
 		dist1 = (param * samec_bs1) - data_g;
 		dist2 = (param * samec_bs2) - data_b;
 
-		haccumulate(uncor_errv0, dist0 * dist0);
-		haccumulate(uncor_errv1, dist1 * dist1);
-		haccumulate(uncor_errv2, dist2 * dist2);
+		haccumulate(samec_errv0, dist0 * dist0);
+		haccumulate(samec_errv1, dist1 * dist1);
+		haccumulate(samec_errv2, dist2 * dist2);
 
 		// Compute rgbl error
 		dist0 = rgbl_amod0 + data_rgb_0;
@@ -315,10 +315,7 @@ static void compute_encoding_choice_errors(
 
 	partition_metrics *pms = (partition_metrics *)&blk.pms[0];
 
-	if (!blk.is_constant_channel(3) || (partition_count != 1 && privateProfile == HIGH_QUALITY_PROFILE))
-	{
-		compute_avgs_and_dirs_3_comp_rgb(pi, blk, pms);
-	}
+	compute_avgs_and_dirs_3_comp_rgb(pi, blk, pms);
 
 	for (int i = 0; i < partition_count; i++)
 	{
